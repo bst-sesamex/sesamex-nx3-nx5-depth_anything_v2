@@ -1,0 +1,52 @@
+device_engine: A1000B0
+model_name: depth-anything-v2-vits-part1
+model_path: ./assets/depth_anything_v2_vits/depth_anything_v2_vits_part1.onnx
+result_dir: ./output/a1000_part1_v2
+net_batch_size: 1
+priority_range: 100-700,1300,1500
+resume: true
+license_free: true
+user_auto_test: false
+enable_cmd_check: false
+enable_static_dag: true
+enable_dsp_custom: false
+save_output_level: 1
+
+tensor_order:
+  x_0: WHD
+
+inputs:
+  - name: x_0
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calibration_data/part1_x0
+    non_image_input: true
+
+stage:
+  - priority: 100
+    stage_name: pre_processing_stage
+  - priority: 200
+    stage_name: graph_optimization_stage
+  - priority: 250
+    stage_name: model_solidation_stage
+  - priority: 300
+    stage_name: quantization_stage
+    accuracy_level: 2
+    quantization_method: weight_perchannel
+    calibration_method: percentile_0.9999
+    size_limit: 200
+    DSP_int16_priority: true
+    EDP_int16_priority: true
+    GEMM_int16_priority: true
+  - priority: 400
+    stage_name: graph_partition_stage
+  - priority: 500
+    stage_name: section_binding_stage
+    memory_auto_management: true
+  - priority: 600
+    stage_name: code_generation_stage
+  - priority: 700
+    stage_name: code_compilation_stage
+  - priority: 1300
+    stage_name: quantization_evaluation_stage
+  - priority: 1500
+    stage_name: userland_stage

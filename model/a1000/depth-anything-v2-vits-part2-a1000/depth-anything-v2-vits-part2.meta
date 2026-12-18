@@ -1,0 +1,114 @@
+{
+  "name": "depth-anything-v2-vits-part2",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "A1000B0",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 1983854309,
+  "has_edp_gemm": "Y",
+  "dsp_op": "Y",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 2,
+    "tensor_0": {
+      "name": "rf_000_DMA_IN_000_ts",
+      "tensor_name": "feat_b2",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        1.0
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          384,
+          37,
+          37,
+          1
+        ],
+        "pitch": [
+          384,
+          37,
+          37,
+          1
+        ]
+      }
+    },
+    "tensor_1": {
+      "name": "ddr_rf_x_b5_ts",
+      "tensor_name": "x_b5",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        1.52587890625e-05
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "WHD",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          1370,
+          1,
+          384,
+          1
+        ],
+        "pitch": [
+          1376,
+          1,
+          384,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "ddr_rf_depth_ts",
+      "tensor_name": "depth",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.0625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 3,
+      "dtype": "UINT8",
+      "Dim": {
+        "size": [
+          1,
+          518,
+          518,
+          1
+        ],
+        "pitch": [
+          16,
+          518,
+          518,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 86196224
+  },
+  "weight": {
+    "size": 28146368
+  },
+  "task_num": 160,
+  "dag": {
+    "size": 32512
+  }
+}

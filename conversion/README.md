@@ -18,11 +18,11 @@ Inside the `bsnn_tools:8.3.1` Docker container:
 ```bash
 cd conversion
 
-# Aura C1200
+# NX-5000-D016-M
 bstnnx_run --config configs/c1200/depth_anything_v2_vits_part1_c1200.yaml --extra save_output_level=1
 bstnnx_run --config configs/c1200/depth_anything_v2_vits_part2_c1200.yaml --extra save_output_level=1
 
-# Kalos A1000 (A1000B0)
+# NX-3000-D008-M
 bstnnx_run --config configs/a1000/depth_anything_v2_vits_part1_a1000.yaml --extra save_output_level=1
 bstnnx_run --config configs/a1000/depth_anything_v2_vits_part2_a1000.yaml --extra save_output_level=1
 ```

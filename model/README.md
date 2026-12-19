@@ -4,7 +4,7 @@ English | [简体中文](./README_cn.md)
 
 See [current performance](../README.md) and [the per-package protocol](../evaluator/README.md). The following demo measurements are separate references. Accuracy results are from earlier evaluations. This benchmark measured performance only. The original C++ demo includes input and output memory synchronization.
 
-Compiled with **BSTNNX 8.3.1** (`de1720ad`) for **Aura C1200** and **Kalos A1000 (`A1000B0`)**.
+Compiled with **BSTNNX 8.3.1** (`de1720ad`) for **NX-5000-D016-M** and **NX-3000-D008-M**.
 
 ## File List
 
